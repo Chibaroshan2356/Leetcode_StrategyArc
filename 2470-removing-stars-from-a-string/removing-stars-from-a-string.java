@@ -1,18 +1,28 @@
 import java.util.*;
+
 class Solution {
     public String removeStars(String s) {
+
         Stack<Character> st = new Stack<>();
-        for(int i =0;i<s.length();i++){
+
+        for(int i = 0; i < s.length(); i++) {
+
             char ch = s.charAt(i);
-            if(ch=='*'){
+
+            if(ch == '*') {
                 st.pop();
-            }else{
+            }
+            else {
                 st.push(ch);
             }
         }
-        String t="";
-        while(!st.isEmpty()){
-            t = st.pop()+t;
-        }return t;
+
+        StringBuilder ans = new StringBuilder();
+
+        while(!st.isEmpty()) {
+            ans.append(st.pop());
+        }
+
+        return ans.reverse().toString();
     }
 }
